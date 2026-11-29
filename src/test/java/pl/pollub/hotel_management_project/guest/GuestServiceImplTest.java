@@ -61,4 +61,34 @@ class GuestServiceImplTest {
         assertThrows(DuplicateResourceException.class, () -> guestService.createGuest(validRequest()));
         verify(guestRepository, never()).save(any());
     }
+
+    @Test
+    void getGuestById_shouldThrow_whenGuestDoesNotExist() {
+        when(guestRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> guestService.getGuestById(99L));
+    }
+
+    @Test
+    void getGuests_shouldSearchByLastName_whenLastNameIsGiven() {
+        Guest guest = new Guest("Jan", "Kowalski", "jan@example.com", "+48 123 456 789", "ABC123456");
+        when(guestRepository.findByLastNameContainingIgnoreCase("kow")).thenReturn(List.of(guest));
+
+        List<GuestResponse> result = guestService.getGuests("kow");
+
+        assertEquals(1, result.size());
+        assertEquals("Kowalski", result.get(0).lastName());
+        verify(guestRepository, never()).findAll();
+    }
+
+    @Test
+    void updateGuest_shouldThrow_whenEmailBelongsToAnotherGuest() {
+        Guest guest = new Guest("Jan", "Kowalski", "old@example.com", "+48 123 456 789", "ABC123456");
+        when(guestRepository.findById(1L)).thenReturn(Optional.of(guest));
+        when(guestRepository.existsByEmailAndIdNot("jan@example.com", 1L)).thenReturn(true);
+
+        assertThrows(DuplicateResourceException.class, () -> guestService.updateGuest(1L, validRequest()));
+        verify(guestRepository, never()).save(any());
+    }
+
 }
