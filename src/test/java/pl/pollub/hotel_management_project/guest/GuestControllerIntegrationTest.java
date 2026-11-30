@@ -66,4 +66,46 @@ class GuestControllerIntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.validationErrors.email").exists());
     }
+
+    @Test
+    void createGuest_shouldReturnConflict_whenEmailAlreadyExists() throws Exception {
+        mockMvc.perform(post("/api/guests")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(GUEST_JSON))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(post("/api/guests")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(GUEST_JSON))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status").value(409));
+    }
+
+    @Test
+    void getGuests_shouldFindGuestByPartOfLastName() throws Exception {
+        mockMvc.perform(post("/api/guests")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(GUEST_JSON));
+
+        mockMvc.perform(get("/api/guests").param("lastName", "kowal"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].email").value("jan@example.com"));
+    }
+
+    @Test
+    void deleteGuest_shouldRemoveGuest() throws Exception {
+        String guestLocation = mockMvc.perform(post("/api/guests")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(GUEST_JSON))
+                .andReturn()
+                .getResponse()
+                .getHeader("Location");
+
+        mockMvc.perform(delete(guestLocation))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get(guestLocation))
+                .andExpect(status().isNotFound());
+    }
 }
