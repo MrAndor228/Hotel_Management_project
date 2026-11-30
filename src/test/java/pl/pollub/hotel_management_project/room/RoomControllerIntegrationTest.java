@@ -61,4 +61,48 @@ class RoomControllerIntegrationTest {
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.status").value(409));
     }
+    @Test
+    void createRoom_shouldReturnBadRequest_whenDataIsInvalid() throws Exception {
+        String invalidRoomJson = """
+                {
+                  "roomNumber": "",
+                  "type": "DOUBLE",
+                  "capacity": 0,
+                  "pricePerNight": 250.00
+                }
+                """;
+
+        mockMvc.perform(post("/api/rooms")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(invalidRoomJson))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.validationErrors.roomNumber").exists())
+                .andExpect(jsonPath("$.validationErrors.capacity").exists());
+    }
+
+    @Test
+    void getRoomById_shouldReturnNotFound_whenRoomDoesNotExist() throws Exception {
+        mockMvc.perform(get("/api/rooms/999"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404));
+    }
+
+    @Test
+    void getRooms_shouldReturnOnlyRoomsOfGivenType() throws Exception {
+        String suiteJson = """
+                {
+                  "roomNumber": "301",
+                  "type": "SUITE",
+                  "capacity": 4,
+                  "pricePerNight": 600.00
+                }
+                """;
+        mockMvc.perform(post("/api/rooms").contentType(MediaType.APPLICATION_JSON).content(DOUBLE_ROOM_JSON));
+        mockMvc.perform(post("/api/rooms").contentType(MediaType.APPLICATION_JSON).content(suiteJson));
+
+        mockMvc.perform(get("/api/rooms").param("type", "SUITE"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].roomNumber").value("301"));
+    }
 }
