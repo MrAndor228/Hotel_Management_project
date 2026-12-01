@@ -14,7 +14,7 @@ import java.util.List;
 public class RoomController {
 
     private final RoomService roomService;
-
+    // SOLID – D (Dependency Inversion): kontroler zależy od abstrakcji RoomService, a nie od klasy.
     public RoomController(RoomService roomService) {
         this.roomService = roomService;
     }
