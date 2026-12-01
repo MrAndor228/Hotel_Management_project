@@ -7,7 +7,7 @@ import pl.pollub.hotel_management_project.common.DuplicateResourceException;
 import pl.pollub.hotel_management_project.common.ResourceNotFoundException;
 
 import java.util.List;
-
+//SOLID - S tylko logika biznesowa
 @Service
 @Transactional
 public class RoomServiceImpl implements RoomService {

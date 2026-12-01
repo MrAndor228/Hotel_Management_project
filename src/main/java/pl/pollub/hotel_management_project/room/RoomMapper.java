@@ -1,7 +1,7 @@
 package pl.pollub.hotel_management_project.room;
 
 import org.springframework.stereotype.Component;
-
+// SOLID – S (Single Responsibility): jedyne zadanie klasy to zamiana RoomRequest -> Room -> RoomResponse.
 @Component
 public class RoomMapper {
 

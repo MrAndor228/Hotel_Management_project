@@ -7,7 +7,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.util.List;
-
+// SOLID – S (Single Responsibility): kontroler obsługuje tylko HTTP (żądania i kody statusu).
+// Logika biznesowa jest w RoomServiceImpl, dostęp do bazy w RoomRepository.
 @RestController
 @RequestMapping("/api/rooms")
 public class RoomController {
