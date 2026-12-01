@@ -23,6 +23,7 @@ Konsola bazy danych: `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:
 ```bash
 ./mvnw test
 ```
+
 ## 5. Endpointy
 
 ### Pokoje (`/api/rooms`)
@@ -45,6 +46,15 @@ Przykładowe żądanie:
 }
 ```
 
+### Goście (`/api/guests`)
+| Metoda | Ścieżka | Opis |
+|---|---|---|
+| GET | `/api/guests?lastName=kow` | lista gości z wyszukiwaniem po nazwisku |
+| GET | `/api/guests/{id}` | gość o podanym id |
+| POST | `/api/guests` | dodanie gościa |
+| PUT | `/api/guests/{id}` | edycja gościa |
+| DELETE | `/api/guests/{id}` | usunięcie gościa |
+
 Przykładowe żądanie:
 ```json
 {
@@ -55,6 +65,24 @@ Przykładowe żądanie:
   "documentNumber": "ABC123456"
 }
 ```
+
+## 6. Obsługa błędów
+Wszystkie błędy zwracane są w jednolitym formacie `ApiError`:
+```json
+{
+  "timestamp": "2026-12-01T12:00:00",
+  "status": 404,
+  "error": "Not Found",
+  "message": "Room with id 99 not found",
+  "path": "/api/rooms/99",
+  "validationErrors": {}
+}
+```
+| Kod | Kiedy |
+|---|---|
+| 400 | błędy walidacji lub naruszenie reguły biznesowej (np. za duża pojemność pokoju) |
+| 404 | zasób nie istnieje |
+| 409 | duplikat (numer pokoju, e-mail lub numer dokumentu) |
 
 ## 8. Podział pracy
 | Osoba | Zakres |
