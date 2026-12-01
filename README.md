@@ -23,6 +23,7 @@ Konsola bazy danych: `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:
 ```bash
 ./mvnw test
 ```
+
 ## 5. Endpointy
 
 ### Pokoje (`/api/rooms`)
@@ -45,6 +46,15 @@ Przykładowe żądanie:
 }
 ```
 
+### Goście (`/api/guests`)
+| Metoda | Ścieżka | Opis |
+|---|---|---|
+| GET | `/api/guests?lastName=kow` | lista gości z wyszukiwaniem po nazwisku |
+| GET | `/api/guests/{id}` | gość o podanym id |
+| POST | `/api/guests` | dodanie gościa |
+| PUT | `/api/guests/{id}` | edycja gościa |
+| DELETE | `/api/guests/{id}` | usunięcie gościa |
+
 Przykładowe żądanie:
 ```json
 {
@@ -55,6 +65,37 @@ Przykładowe żądanie:
   "documentNumber": "ABC123456"
 }
 ```
+
+## 6. Obsługa błędów
+Wszystkie błędy zwracane są w jednolitym formacie `ApiError`:
+```json
+{
+  "timestamp": "2026-12-01T12:00:00",
+  "status": 404,
+  "error": "Not Found",
+  "message": "Room with id 99 not found",
+  "path": "/api/rooms/99",
+  "validationErrors": {}
+}
+```
+| Kod | Kiedy |
+|---|---|
+| 400 | błędy walidacji lub naruszenie reguły biznesowej (np. za duża pojemność pokoju) |
+| 404 | zasób nie istnieje |
+| 409 | duplikat (numer pokoju, e-mail lub numer dokumentu) |
+
+## 7. Zasady SOLID
+- **S (Single Responsibility):** każda klasa ma jedno zadanie: `RoomController` obsługuje HTTP,
+  `RoomServiceImpl` logikę biznesową, `RoomRepository` dostęp do bazy, `RoomMapper` konwersję encja ↔ DTO.
+- **O (Open/Closed):** obsługę nowego błędu dodaje się nową metodą w `GlobalExceptionHandler`
+  bez zmiany istniejących. Maksymalna pojemność jest zapisana w enumie `RoomType`, więc nowy typ
+  pokoju nie wymaga zmian w serwisie.
+- **L (Liskov Substitution):** `RoomServiceImpl` i `GuestServiceImpl` mogą być użyte wszędzie tam,
+  gdzie oczekiwany jest interfejs `RoomService` / `GuestService`.
+- **I (Interface Segregation):** osobne, małe interfejsy `RoomService` i `GuestService`
+  zamiast jednego dużego `HotelService`.
+- **D (Dependency Inversion):** kontrolery zależą od interfejsów serwisów, a zależności
+  wstrzykiwane są przez konstruktor.
 
 ## 8. Podział pracy
 | Osoba | Zakres |
