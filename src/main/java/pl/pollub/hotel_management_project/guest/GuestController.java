@@ -12,6 +12,7 @@ import java.util.List;
 @RequestMapping("/api/guests")
 public class GuestController {
 
+    // SOLID – D (Dependency Inversion): kontroler zależy od abstrakcji GuestService, a nie od klasy GuestServiceImpl.
     private final GuestService guestService;
 
     public GuestController(GuestService guestService) {

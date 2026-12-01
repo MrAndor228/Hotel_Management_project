@@ -7,6 +7,7 @@ import pl.pollub.hotel_management_project.common.ResourceNotFoundException;
 
 import java.util.List;
 
+// SOLID – S (Single Responsibility): tylko logika biznesowa gości – unikalność e-maila i numeru dokumentu.
 @Service
 @Transactional
 public class GuestServiceImpl implements GuestService {
