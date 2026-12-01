@@ -6,7 +6,7 @@ Umożliwia zarządzanie pokojami hotelowymi oraz gośćmi: dodawanie, przegląda
 wyszukiwanie, edycję i usuwanie danych przechowywanych w bazie danych.
 
 ## 2. Technologie
-- Java 21
+- Java 17
 - Spring Boot (Spring Web, Spring Data JPA, Validation)
 - Baza danych H2 (in-memory)
 - JUnit 5, Mockito, MockMvc
@@ -45,15 +45,6 @@ Przykładowe żądanie:
 }
 ```
 
-### Goście (`/api/guests`)
-| Metoda | Ścieżka | Opis |
-|---|---|---|
-| GET | `/api/guests?lastName=kow` | lista gości z wyszukiwaniem po nazwisku |
-| GET | `/api/guests/{id}` | gość o podanym id |
-| POST | `/api/guests` | dodanie gościa |
-| PUT | `/api/guests/{id}` | edycja gościa |
-| DELETE | `/api/guests/{id}` | usunięcie gościa |
-
 Przykładowe żądanie:
 ```json
 {
@@ -69,4 +60,4 @@ Przykładowe żądanie:
 | Osoba | Zakres |
 |---|---|
 | Denis (Osoba A) | pokoje: encja `Room`, `RoomRepository`, `RoomService`, `RoomController`, testy jednostkowe i integracyjne pokoi |
-| <Vasyl> (Osoba B) | obsługa błędów (`common`), goście: encja `Guest`, `GuestRepository`, `GuestService`, `GuestController`, testy jednostkowe i integracyjne gości |
+| Vasyl (Osoba B) | obsługa błędów (`common`), goście: encja `Guest`, `GuestRepository`, `GuestService`, `GuestController`, testy jednostkowe i integracyjne gości |
