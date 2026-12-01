@@ -1,7 +1,7 @@
 package pl.pollub.hotel_management_project.room;
 
 import java.util.List;
-
+// SOLID – I (Interface Segregation): mały interfejs tylko z operacjami na pokojach.
 public interface RoomService {
 
     RoomResponse createRoom(RoomRequest request);
