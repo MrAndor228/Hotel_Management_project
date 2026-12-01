@@ -14,6 +14,8 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+// SOLID – S (Single Responsibility): jedyne zadanie klasy to zamiana wyjątków na odpowiedź ApiError z kodem HTTP.
+// SOLID – O (Open/Closed): nowy rodzaj błędu = nowa metoda @ExceptionHandler, istniejące metody się nie zmieniają.
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
