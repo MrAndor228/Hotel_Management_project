@@ -84,6 +84,19 @@ Wszystkie błędy zwracane są w jednolitym formacie `ApiError`:
 | 404 | zasób nie istnieje |
 | 409 | duplikat (numer pokoju, e-mail lub numer dokumentu) |
 
+## 7. Zasady SOLID
+- **S (Single Responsibility):** każda klasa ma jedno zadanie: `RoomController` obsługuje HTTP,
+  `RoomServiceImpl` logikę biznesową, `RoomRepository` dostęp do bazy, `RoomMapper` konwersję encja ↔ DTO.
+- **O (Open/Closed):** obsługę nowego błędu dodaje się nową metodą w `GlobalExceptionHandler`
+  bez zmiany istniejących. Maksymalna pojemność jest zapisana w enumie `RoomType`, więc nowy typ
+  pokoju nie wymaga zmian w serwisie.
+- **L (Liskov Substitution):** `RoomServiceImpl` i `GuestServiceImpl` mogą być użyte wszędzie tam,
+  gdzie oczekiwany jest interfejs `RoomService` / `GuestService`.
+- **I (Interface Segregation):** osobne, małe interfejsy `RoomService` i `GuestService`
+  zamiast jednego dużego `HotelService`.
+- **D (Dependency Inversion):** kontrolery zależą od interfejsów serwisów, a zależności
+  wstrzykiwane są przez konstruktor.
+
 ## 8. Podział pracy
 | Osoba | Zakres |
 |---|---|
