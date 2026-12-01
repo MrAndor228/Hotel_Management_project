@@ -23,3 +23,50 @@ Konsola bazy danych: `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:
 ```bash
 ./mvnw test
 ```
+## 5. Endpointy
+
+### Pokoje (`/api/rooms`)
+| Metoda | Ścieżka | Opis |
+|---|---|---|
+| GET | `/api/rooms?type=SUITE&available=true` | lista pokoi z opcjonalnymi filtrami |
+| GET | `/api/rooms/{id}` | pokój o podanym id |
+| POST | `/api/rooms` | dodanie pokoju |
+| PUT | `/api/rooms/{id}` | edycja pokoju |
+| PATCH | `/api/rooms/{id}/availability?available=false` | zmiana dostępności |
+| DELETE | `/api/rooms/{id}` | usunięcie pokoju |
+
+Przykładowe żądanie:
+```json
+{
+  "roomNumber": "101",
+  "type": "DOUBLE",
+  "capacity": 2,
+  "pricePerNight": 250.00
+}
+```
+
+### Goście (`/api/guests`)
+| Metoda | Ścieżka | Opis |
+|---|---|---|
+| GET | `/api/guests?lastName=kow` | lista gości z wyszukiwaniem po nazwisku |
+| GET | `/api/guests/{id}` | gość o podanym id |
+| POST | `/api/guests` | dodanie gościa |
+| PUT | `/api/guests/{id}` | edycja gościa |
+| DELETE | `/api/guests/{id}` | usunięcie gościa |
+
+Przykładowe żądanie:
+```json
+{
+  "firstName": "Jan",
+  "lastName": "Kowalski",
+  "email": "jan@example.com",
+  "phoneNumber": "+48 123 456 789",
+  "documentNumber": "ABC123456"
+}
+```
+
+## 8. Podział pracy
+| Osoba | Zakres |
+|---|---|
+| Denis (Osoba A) | pokoje: encja `Room`, `RoomRepository`, `RoomService`, `RoomController`, testy jednostkowe i integracyjne pokoi |
+| <Vasyl> (Osoba B) | obsługa błędów (`common`), goście: encja `Guest`, `GuestRepository`, `GuestService`, `GuestController`, testy jednostkowe i integracyjne gości |
