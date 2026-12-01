@@ -7,6 +7,10 @@ import pl.pollub.hotel_management_project.common.DuplicateResourceException;
 import pl.pollub.hotel_management_project.common.ResourceNotFoundException;
 
 import java.util.List;
+//SOLID - S tylko logika biznesowa
+
+// SOLID – L (Liskov Substitution): RoomServiceImpl w pełni realizuje kontrakt RoomService,
+// więc kontroler działa z każdą implementacją tego interfejsu bez zmian.
 
 @Service
 @Transactional
